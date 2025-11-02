@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Myntra Clone</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <a href="#" class="logo">MYNTRA<span class="dot">.</span></a>
+        </div>
+
+        <form class="search" onsubmit="event.preventDefault();">
+          <input
+            type="search"
+            placeholder="Search for products, brands and more"
+            aria-label="search"
+          />
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="actions">
+          <button class="link">Login</button>
+          <button class="link">Wishlist</button>
+          <button class="cart">Cart <span class="cart-count">0</span></button>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <div class="container">
+          <ul>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">Kids</a></li>
+            <li><a href="#">Home & Living</a></li>
+            <li><a href="#">Beauty</a></li>
+            <li><a href="#">Offers</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-left">
+            <h1>New arrivals. <span>Every day.</span></h1>
+            <p>Trending styles from top brands — curated picks for you.</p>
+            <div class="cta-row">
+              <a class="btn" href="#products">Shop Men's</a>
+              <a class="btn ghost" href="#products">Shop Women's</a>
+            </div>
+          </div>
+          <div class="hero-right">
+            <img
+              src="https://picsum.photos/seed/myntra-hero/700/500"
+              alt="Fashion hero image"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="products" class="products container">
+        <div class="section-head">
+          <h2>Popular picks</h2>
+          <div class="filters">
+            <select id="sort" onchange="sortProducts(this.value)">
+              <option value="popular">Popular</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section class="promo container">
+        <h3>Why shop here?</h3>
+        <div class="promo-grid">
+          <div class="promo-card">Free delivery over ₹499</div>
+          <div class="promo-card">30 day returns</div>
+          <div class="promo-card">Secure payments</div>
+          <div class="promo-card">24/7 support</div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div>
+            <h4>MYNTRA Clone</h4>
+            <p>
+              Demo project for portfolio — responsive product grid, filters, and
+              simple header.
+            </p>
+          </div>
+          <div>
+            <h5>Quick links</h5>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Follow</h5>
+            <div class="socials">GitHub • Twitter • LinkedIn</div>
+          </div>
+        </div>
+        <div class="copyright">
+          © <span id="year"></span> Myntra Clone — Demo. Built by Aditya.
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          title: "Casual Shirt",
+          brand: "Brand A",
+          price: 799,
+          img: "https://picsum.photos/seed/p1/400/500",
+        },
+        {
+          id: 2,
+          title: "Denim Jacket",
+          brand: "Brand B",
+          price: 1999,
+          img: "https://picsum.photos/seed/p2/400/500",
+        },
+        {
+          id: 3,
+          title: "Running Shoes",
+          brand: "Brand C",
+          price: 2599,
+          img: "https://picsum.photos/seed/p3/400/500",
+        },
+        {
+          id: 4,
+          title: "Sneakers",
+          brand: "Brand D",
+          price: 1499,
+          img: "https://picsum.photos/seed/p4/400/500",
+        },
+        {
+          id: 5,
+          title: "Formal Trousers",
+          brand: "Brand E",
+          price: 1299,
+          img: "https://picsum.photos/seed/p5/400/500",
+        },
+        {
+          id: 6,
+          title: "Summer Dress",
+          brand: "Brand F",
+          price: 999,
+          img: "https://picsum.photos/seed/p6/400/500",
+        },
+        {
+          id: 7,
+          title: "Sunglasses",
+          brand: "Brand G",
+          price: 499,
+          img: "https://picsum.photos/seed/p7/400/500",
+        },
+        {
+          id: 8,
+          title: "Backpack",
+          brand: "Brand H",
+          price: 899,
+          img: "https://picsum.photos/seed/p8/400/500",
+        },
+      ];
+
+      const grid = document.getElementById("productGrid");
+
+      function renderProducts(list) {
+        grid.innerHTML = "";
+        list.forEach((p) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+          <div class="card-media">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h4 class="card-title">${p.title}</h4>
+            <div class="card-brand">${p.brand}</div>
+            <div class="card-bottom">
+              <div class="price">₹${p.price}</div>
+              <button class="add" onclick="addToCart(${p.id})">Add</button>
+            </div>
+          </div>
+        `;
+          grid.appendChild(card);
+        });
+      }
+
+      function addToCart(id) {
+        const countEl = document.querySelector(".cart-count");
+        countEl.textContent = Number(countEl.textContent) + 1;
+        alert("Added to cart (demo)");
+      }
+
+      function sortProducts(mode) {
+        let list = [...products];
+        if (mode === "price-low") list.sort((a, b) => a.price - b.price);
+        if (mode === "price-high") list.sort((a, b) => b.price - a.price);
+        renderProducts(list);
+      }
+
+      renderProducts(products);
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
